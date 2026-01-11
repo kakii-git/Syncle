@@ -1,3 +1,5 @@
+import sys
+import os
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -12,6 +14,8 @@ from app.modules.task.api import router as group_task_router
 from app.modules.task.api import me_router as my_task_router
 from app.modules.chat.api import router as chat_router
 
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # 起動時
@@ -23,7 +27,8 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="My Project API",
     description="React + FastAPI + PostgreSQL Application",
-    version="0.1.0"
+    version="0.1.0",
+    root_path="/api",
 )
 
 # --- CORS (Cross-Origin Resource Sharing) の設定 ---
@@ -32,11 +37,13 @@ app = FastAPI(
 origins = [
     "http://localhost:3000",  # Reactのデフォルトポート
     "http://localhost:5173",  # Viteを使用している場合のデフォルトポート
+    "https://syncle-five.vercel.app"
 ]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins,       # 許可するオリジン
+    allow_origins=["*"],       # 許可するオリジン
+    # allow_origins=origins,       # 許可するオリジン
     allow_credentials=True,      # Cookie等の信用情報の送信を許可
     allow_methods=["*"],         # 許可するHTTPメソッド (GET, POST, PUT, DELETEなど全て)
     allow_headers=["*"],         # 許可するHTTPヘッダー

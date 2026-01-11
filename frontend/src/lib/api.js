@@ -2,7 +2,7 @@ import axios from 'axios';
 
 // バックエンドのURL (環境変数から読み込むか、なければlocalhost:8000)
 // Reactでは環境変数は REACT_APP_ から始める必要があります
-const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:8000';
+const API_URL = '/api';
 
 // Axiosのインスタンスを作成
 const api = axios.create({
